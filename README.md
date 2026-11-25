@@ -200,7 +200,7 @@ que es un no-op silencioso mientras no haya ids. Los eventos son los que pide el
 - `visita` — sale sola del page view de cada plataforma.
 - `inicio_inscripcion` — primera interacción real con el formulario de reserva (una sola vez por sesión; ver la sección no cuenta).
 - `reserva` — "Reservar mi lugar" con los datos válidos, con viaje, paquete y total.
-- `compra` — **todavía no se dispara**: el checkout del carrito necesita el ERP.
+- `compra` — cuando Bancard aprueba un pago con tarjeta (seña o pedido), en la pantalla de resultado.
 
 ## WhatsApp contextual
 
@@ -368,3 +368,16 @@ HTML en el browser. O sea: el sitio **necesita internet** para pintar y el prime
 ~1 MB de CDN, además de transpilar en caliente. Alcanza de sobra para mostrar el esqueleto;
 si el sitio pasa a producción real, conviene portar las vistas a componentes de un framework
 y dejar de depender de unpkg.
+
+## Pago con tarjeta (Bancard)
+
+Lo maneja el ERP (`neura-erp-amigosdelaruta`, ver su `docs/bancard.md`). El sitio solo:
+
+- sabe si está encendido por `pago_tarjeta` del catálogo, y toma de `config.cobro_bancard` la seña (`DEPOSIT`) y la
+  cotización a Gs, para mostrar lo mismo que se cobra;
+- con **Tarjeta** elegida en la reserva (y un viaje del ERP), o con nombre cargado en el carrito, registra la
+  reserva/pedido y abre el formulario de Bancard en un modal, **sin** mandar el mensaje de WhatsApp;
+- al volver de Bancard (`/?pago=<id>`) muestra el resultado con fecha y hora, número, importe y respuesta, que es lo
+  que Bancard exige mostrar (y nada de código de autorización ni respuesta extendida).
+
+Con el pago apagado en el ERP, todo sigue como antes: WhatsApp.

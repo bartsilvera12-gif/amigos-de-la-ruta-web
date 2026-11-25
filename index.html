@@ -2730,7 +2730,11 @@ function erpTienda(tienda) {
     const base = ERP_FALLBACK.productos.find((p) => p.sku === w.sku) || {};
     return erpMerge(base, {
       sku: w.sku,
-      price: Number(w.precio) || 0,
+      /* El ERP guarda el precio de venta en guaraníes ("Precio de venta (Gs.)" en
+         Inventario) y el sitio trabaja en dólares por dentro: se pasa con la
+         cotización del ERP, la misma con la que se cobra. Al elegir Gs se ve el
+         precio exacto del ERP, que es lo que cobra Bancard. */
+      price: (Number(w.precio) || 0) / COTIZACIONES.PYG.tasa,
       img: w.img || null,
       c: Number(w.categoria) || 0,
       rank: Number(w.orden) || base.rank || 0,

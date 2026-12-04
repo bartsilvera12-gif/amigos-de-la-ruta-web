@@ -1311,6 +1311,32 @@
     </div>
   </sc-if>
 
+  <sc-if value="{{ pagoAbierto }}" hint-placeholder-val="{{ false }}">
+    <div style="position:fixed;inset:0;zIndex:90;background:rgba(0,0,0,0.78);display:flex;align-items:flex-start;justify-content:center;overflowY:auto;padding:clamp(16px,5vh,56px) 16px">
+      <div role="dialog" aria-modal="true" style="width:100%;maxWidth:480px;background:#141212;border:1px solid #2c2929;borderRadius:18px;padding:clamp(20px,4vw,28px);display:flex;flex-direction:column;gap:16px;boxShadow:0 24px 60px rgba(0,0,0,0.6)">
+        <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px">
+          <h3 style="margin:0;font-size:18px;font-weight:700;letterSpacing:0.06em;textTransform:uppercase;color:#D7C80B;lineHeight:1.3">{{ pagoTitulo }}</h3>
+          <button type="button" onClick="{{ cerrarPago }}" aria-label="{{ t.pagoCerrar }}" style="flex:none;width:36px;height:36px;borderRadius:999px;border:1px solid #2c2929;background:transparent;color:#C2C3C4;font-size:18px;cursor:pointer;lineHeight:1">×</button>
+        </div>
+        <sc-if value="{{ pagoNota }}" hint-placeholder-val="{{ false }}">
+          <div style="font-size:14px;lineHeight:1.5;color:#C2C3C4;text-wrap:pretty">{{ pagoNota }}</div>
+        </sc-if>
+        <sc-if value="{{ pagoForm }}" hint-placeholder-val="{{ false }}">
+          <div id="adr-bancard" style="minWidth:min(320px,100%);minHeight:{{ pagoAltura }};borderRadius:12px;overflow:hidden"></div>
+        </sc-if>
+        <sc-for list="{{ pagoFilas }}" as="f" hint-placeholder-count="4">
+          <div style="display:flex;align-items:baseline;justify-content:space-between;gap:14px;paddingBottom:10px;borderBottom:1px solid #201C1C">
+            <div style="font-size:14px;color:#A6A7A7">{{ f.k }}</div>
+            <div style="font-size:15px;font-weight:700;color:#E2E3E3;text-align:right">{{ f.v }}</div>
+          </div>
+        </sc-for>
+        <sc-if value="{{ pagoReintentable }}" hint-placeholder-val="{{ false }}">
+          <button type="button" onClick="{{ pagoReintentar }}" style="padding:14px;background:#D7C80B;color:#0B0A0A;border:none;borderRadius:999px;font-size:13px;font-weight:700;letterSpacing:0.16em;textTransform:uppercase;cursor:pointer">{{ t.pagoReintentar }}</button>
+        </sc-if>
+      </div>
+    </div>
+  </sc-if>
+
   <a href="{{ waHref }}" target="_blank" rel="noopener" style="position:fixed;right:22px;bottom:22px;zIndex:60;display:flex;align-items:center;gap:12px;padding:14px 22px;background:#D7C80B;color:#0B0A0A;borderRadius:999px;boxShadow:0 14px 34px rgba(0,0,0,0.6);minHeight:52px;transition:opacity 260ms ease,transform 260ms ease;opacity:{{ waOpacity }};transform:{{ waTransform }};pointerEvents:{{ waEvents }}" style-hover="background:#E2E3E3" data-shine>
     <div style="width:12px;height:12px;borderRadius:50%;background:#0B0A0A;animation:adrPulse 1.8s ease-in-out infinite"></div>
     <span style="font-size:14px;font-weight:700;letterSpacing:0.12em;textTransform:uppercase">WhatsApp</span>
@@ -1448,6 +1474,17 @@ const COPY = {
     erpEnviando: "Enviando…",
     erpReserva: "Tu inscripción quedó registrada con el código {x}. Te vamos a escribir para confirmarla.",
     erpPedido: "Tu pedido quedó registrado con el número {x}.",
+    pagoTituloReserva: "Pagá la seña con tarjeta", pagoTituloPedido: "Pagá tu pedido con tarjeta",
+    pagoAbriendo: "Abriendo el pago seguro de Bancard…", pagoCobro: "Se cobra {x}, en guaraníes.",
+    pagoCerrar: "Cerrar", pagoReintentar: "Pagar con tarjeta",
+    pagoEsperando: "Estamos esperando la confirmación de Bancard…",
+    pagoAprobado: "¡Pago aprobado!", pagoRechazado: "El pago no se aprobó",
+    pagoPendiente: "Todavía no tenemos la confirmación del pago",
+    pagoPendienteNota: "Si se debitó de tu tarjeta, lo vas a ver reflejado en unos minutos. Ante cualquier duda escribinos por WhatsApp con este número de pedido.",
+    pagoAprobadoNota: "Te vamos a escribir para confirmar los próximos pasos.",
+    pagoRechazadoNota: "No se cobró nada. Podés intentar de nuevo con otra tarjeta o escribirnos por WhatsApp.",
+    pagoFecha: "Fecha y hora", pagoNumero: "Número de pedido", pagoImporte: "Importe", pagoRespuesta: "Respuesta",
+    cartPagar: "Pagar con tarjeta",
     erpError: "No pudimos registrarlo en este momento. El mensaje de WhatsApp igual se abrió.",
     cartEmpty: "Todavía no agregaste productos. Elegí algo del catálogo y lo vas a ver acá.",
     shipNote: "Envíos a Paraguay, Brasil y Argentina. También podés retirar tu pedido en el check-in del viaje.",
@@ -1558,6 +1595,17 @@ const COPY = {
     erpEnviando: "Enviando…",
     erpReserva: "Sua inscrição foi registrada com o código {x}. Vamos entrar em contato para confirmar.",
     erpPedido: "Seu pedido foi registrado com o número {x}.",
+    pagoTituloReserva: "Pague o sinal com cartão", pagoTituloPedido: "Pague seu pedido com cartão",
+    pagoAbriendo: "Abrindo o pagamento seguro da Bancard…", pagoCobro: "Será cobrado {x}, em guaranis.",
+    pagoCerrar: "Fechar", pagoReintentar: "Pagar com cartão",
+    pagoEsperando: "Aguardando a confirmação da Bancard…",
+    pagoAprobado: "Pagamento aprovado!", pagoRechazado: "O pagamento não foi aprovado",
+    pagoPendiente: "Ainda não temos a confirmação do pagamento",
+    pagoPendienteNota: "Se foi debitado do seu cartão, vai aparecer em alguns minutos. Em caso de dúvida, fale com a gente pelo WhatsApp com este número de pedido.",
+    pagoAprobadoNota: "Vamos entrar em contato para confirmar os próximos passos.",
+    pagoRechazadoNota: "Nada foi cobrado. Você pode tentar de novo com outro cartão ou falar com a gente pelo WhatsApp.",
+    pagoFecha: "Data e hora", pagoNumero: "Número do pedido", pagoImporte: "Valor", pagoRespuesta: "Resposta",
+    cartPagar: "Pagar com cartão",
     erpError: "Não conseguimos registrar agora. A mensagem do WhatsApp foi aberta de todo jeito.",
     cartEmpty: "Você ainda não adicionou produtos. Escolha algo do catálogo e aparecerá aqui.",
     shipNote: "Enviamos para Paraguai, Brasil e Argentina. Você também pode retirar o pedido no check-in da viagem.",
@@ -1668,6 +1716,17 @@ const COPY = {
     erpEnviando: "Sending…",
     erpReserva: "Your registration was logged with code {x}. We will get in touch to confirm it.",
     erpPedido: "Your order was logged with number {x}.",
+    pagoTituloReserva: "Pay the deposit by card", pagoTituloPedido: "Pay your order by card",
+    pagoAbriendo: "Opening Bancard's secure payment…", pagoCobro: "You will be charged {x}, in guaraníes.",
+    pagoCerrar: "Close", pagoReintentar: "Pay by card",
+    pagoEsperando: "Waiting for Bancard's confirmation…",
+    pagoAprobado: "Payment approved!", pagoRechazado: "The payment was not approved",
+    pagoPendiente: "We do not have the payment confirmation yet",
+    pagoPendienteNota: "If your card was charged, it will show up in a few minutes. If in doubt, message us on WhatsApp with this order number.",
+    pagoAprobadoNota: "We will get in touch to confirm the next steps.",
+    pagoRechazadoNota: "Nothing was charged. You can try again with another card or message us on WhatsApp.",
+    pagoFecha: "Date and time", pagoNumero: "Order number", pagoImporte: "Amount", pagoRespuesta: "Response",
+    cartPagar: "Pay by card",
     erpError: "We could not log it right now. The WhatsApp message opened anyway.",
     cartEmpty: "You have not added anything yet. Pick something from the catalogue and it will show up here.",
     shipNote: "We ship to Paraguay, Brazil and Argentina. You can also collect your order at the trip check-in.",
@@ -2271,7 +2330,7 @@ const IDIOMAS = ["es", "pt", "en"];
 /* Medios de pago. Fuente única: la usan el selector del formulario y el texto
    del pedido de WhatsApp. Antes estaban duplicados y se desincronizaron. */
 const MEDIOS_PAGO = [
-  { label: { es: "Tarjeta", pt: "Cartão", en: "Card" }, note: { es: "USD · pasarela", pt: "USD · gateway", en: "USD · card gateway" } },
+  { label: { es: "Tarjeta", pt: "Cartão", en: "Card" }, note: { es: "Bancard · en Gs", pt: "Bancard · em Gs", en: "Bancard · in PYG" } },
   { label: { es: "Pix", pt: "Pix", en: "Pix" }, note: { es: "BRL · Brasil", pt: "BRL · Brasil", en: "BRL · Brazil" } },
   { label: { es: "Transferencia", pt: "Transferência", en: "Bank transfer" }, note: { es: "USD · BRL · Gs", pt: "USD · BRL · Gs", en: "USD · BRL · Gs" } }
 ];
@@ -2298,7 +2357,9 @@ const enMoneda = (montoUsd, codigo) => {
   });
 };
 
-const DEPOSIT = 1500;
+/* Seña por reserva, en USD. Es el respaldo: si el ERP manda `cobro_bancard`
+   (ver cargarCatalogo) se usa la suya, que es la que se cobra de verdad. */
+let DEPOSIT = 1500;
 const money = (s) => Number(String(s).replace(/[^0-9]/g, ""));
 const usd = (n) => "USD " + n.toLocaleString("de-DE");
 
@@ -2689,7 +2750,11 @@ function erpTienda(tienda) {
     const base = ERP_FALLBACK.productos.find((p) => p.sku === w.sku) || {};
     return erpMerge(base, {
       sku: w.sku,
-      price: Number(w.precio) || 0,
+      /* El ERP guarda el precio de venta en guaraníes ("Precio de venta (Gs.)" en
+         Inventario) y el sitio trabaja en dólares por dentro: se pasa con la
+         cotización del ERP, la misma con la que se cobra. Al elegir Gs se ve el
+         precio exacto del ERP, que es lo que cobra Bancard. */
+      price: (Number(w.precio) || 0) / COTIZACIONES.PYG.tasa,
       img: w.img || null,
       c: Number(w.categoria) || 0,
       rank: Number(w.orden) || base.rank || 0,
@@ -2837,6 +2902,47 @@ async function erpPost(ruta, cuerpo) {
   return j;
 }
 
+/* ---------------------------------------------------------------------------
+   Pago con tarjeta (Bancard vPOS 2.0).
+
+   El sitio nunca ve la tarjeta ni el monto que se cobra: pide al ERP que abra el
+   pago de una reserva o de un pedido (por su id), el ERP calcula el importe en
+   guaraníes y devuelve un `process_id`, y con eso se dibuja el formulario de
+   Bancard (un iframe) adentro de un modal. Al terminar, Bancard manda a la
+   persona a `/?pago=<id>` y el sitio pregunta al ERP cómo salió.
+   --------------------------------------------------------------------------- */
+const BANCARD_CONTENEDOR = "adr-bancard";
+const BANCARD_ESTILOS = {
+  "form-background-color": "#141212",
+  "button-background-color": "#D7C80B",
+  "button-text-color": "#0B0A0A",
+  "button-border-color": "#D7C80B",
+  "input-background-color": "#0B0A0A",
+  "input-text-color": "#E2E3E3",
+  "input-placeholder-color": "#757676"
+};
+const _scriptsCargados = {};
+function cargarScript(src) {
+  if (!_scriptsCargados[src]) {
+    _scriptsCargados[src] = new Promise((ok, mal) => {
+      const s = document.createElement("script");
+      s.src = src; s.async = true;
+      s.onload = () => ok();
+      s.onerror = () => { delete _scriptsCargados[src]; mal(new Error("No se pudo cargar el formulario de pago.")); };
+      document.head.appendChild(s);
+    });
+  }
+  return _scriptsCargados[src];
+}
+/* El id del pago al volver de Bancard. Se lee con una expresión y no con
+   URLSearchParams porque Bancard puede pegar sus propios parámetros detrás. */
+function pagoDeLaUrl() {
+  if (typeof window === "undefined") return null;
+  const m = /[?&]pago=([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})/i.exec(window.location.search);
+  return m ? m[1] : null;
+}
+const formatoGs = (n) => "Gs " + Math.round(Number(n) || 0).toLocaleString("de-DE");
+
 class Component extends DCLogic {
   state = {
     lang: null, view: "home", nav: 0, evento: null, legalDoc: "terminos",
@@ -2848,6 +2954,9 @@ class Component extends DCLogic {
        "mandando" que bloquea el boton para no duplicar. */
     bEnviando: false, bCodigo: null, bError: null,
     cNombre: "", cTelefono: "", cEnviando: false, cCodigo: null, cError: null,
+    /* Pago con tarjeta: `tarjeta` = el ERP lo tiene encendido. `pago` es el modal:
+       null cerrado; { fase: "abriendo" | "form" | "error" | "resultado", ... }. */
+    tarjeta: false, pago: null,
     tripFilter: "all", faqCat: -1,
     cat: -1, shopSize: null, maxPrice: 120, query: "", sort: 0, limit: PAGE,
     open: null, qty: 1, detailSize: null, cartOpen: false, cart: {}
@@ -2856,6 +2965,8 @@ class Component extends DCLogic {
   componentDidMount() {
     this.ensureTimers();
     this.cargarCatalogo();
+    const pagoId = pagoDeLaUrl();
+    if (pagoId) this.seguirPago(pagoId);
     if (typeof IntersectionObserver !== "undefined") {
       const el = document.getElementById("contacto");
       if (el) {
@@ -2879,6 +2990,17 @@ class Component extends DCLogic {
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error("HTTP " + r.status))))
       .then((data) => {
         if (!data || data.ok !== true) throw new Error("respuesta sin ok");
+        /* Lo que se cobra por Bancard lo fija el ERP: seña y cotización. Se
+           pisan los valores de respaldo para que lo que la persona ve sea lo
+           que se le cobra. */
+        const cobro = data.config && data.config.cobro_bancard;
+        if (cobro && Number(cobro.sena_usd) > 0) DEPOSIT = Number(cobro.sena_usd);
+        if (cobro && Number(cobro.tasa_usd_pyg) > 0) {
+          COTIZACIONES.PYG.tasa = Number(cobro.tasa_usd_pyg);
+          const f = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(cobro.fecha_tasa || ""));
+          if (f) COTIZACIONES.fecha = f[3] + "/" + f[2] + "/" + f[1];
+        }
+        this.setState({ tarjeta: !!data.pago_tarjeta });
         const usados = erpAplicar(data);
         if (usados.length) {
           this._erp = usados;
@@ -2893,7 +3015,7 @@ class Component extends DCLogic {
   }
 
   componentWillUnmount() {
-    clearInterval(this._tick); clearInterval(this._shop); clearTimeout(this._wrap);
+    clearInterval(this._tick); clearInterval(this._shop); clearTimeout(this._wrap); clearTimeout(this._pagoTimer);
     if (this._io) { this._io.disconnect(); this._io = null; }
     this._tick = null; this._shop = null;
   }
@@ -2982,6 +3104,56 @@ class Component extends DCLogic {
      WhatsApp se abre igual que antes, incluso si el ERP falla: el canal que ADR
      usa de verdad no se puede perder por un error nuestro. Lo que cambia es que
      ahora la inscripción también queda registrada, con su código. */
+  /* Abre el pago de una reserva o un pedido ya registrados en el ERP. */
+  abrirPago(tipo, id) {
+    const t = COPY[this.lang];
+    this.setState({ pago: { fase: "abriendo", tipo: tipo, id: id } });
+    erpPost("/api/web/pago", { tipo: tipo, id: id })
+      .then((j) => cargarScript(j.script).then(() => j))
+      .then((j) => {
+        this.setState({ pago: { fase: "form", tipo: tipo, id: id, montoGs: j.monto_gs } }, () => {
+          const el = document.getElementById(BANCARD_CONTENEDOR);
+          if (el) el.innerHTML = "";
+          window.Bancard.Checkout.createForm(BANCARD_CONTENEDOR, j.process_id, BANCARD_ESTILOS);
+        });
+      })
+      .catch((e) => this.setState({ pago: { fase: "error", tipo: tipo, id: id, error: (e && e.message) || t.erpError } }));
+  }
+
+  /* Al volver de Bancard: pregunta al ERP cada 3 s, hasta 2 minutos, mientras
+     el pago siga pendiente. */
+  seguirPago(pagoId) {
+    this.setState({ pago: { fase: "resultado", estado: "consultando" } });
+    let vueltas = 0;
+    const preguntar = () => {
+      fetch(ERP_BASE + "/api/web/pago?id=" + encodeURIComponent(pagoId))
+        .then((r) => r.json())
+        .then((j) => {
+          if (!j || j.ok !== true) throw new Error((j && j.error) || "sin ok");
+          this.setState({ pago: { fase: "resultado", estado: j.estado, numero: j.numero, montoGs: j.monto_gs,
+            descripcion: j.descripcion, respuesta: j.respuesta, fecha: j.fecha } });
+          if (j.estado === "aprobado" && window.adrTrack && !this._compraMedida) {
+            this._compraMedida = true;
+            window.adrTrack("compra", { total: j.monto_gs, moneda: "PYG", descripcion: j.descripcion });
+          }
+          if (j.estado === "pendiente" && ++vueltas < 40) this._pagoTimer = setTimeout(preguntar, 3000);
+        })
+        .catch(() => {
+          if (++vueltas < 40) this._pagoTimer = setTimeout(preguntar, 3000);
+          else this.setState({ pago: { fase: "resultado", estado: "pendiente" } });
+        });
+    };
+    preguntar();
+  }
+
+  cerrarPago() {
+    clearTimeout(this._pagoTimer);
+    this.setState({ pago: null });
+    if (pagoDeLaUrl() && typeof history !== "undefined") {
+      history.replaceState(null, "", window.location.pathname + window.location.hash);
+    }
+  }
+
   submitBooking(d) {
     if (d.invalid) { this.setState({ bTouched: true }); return; }
     if (this.state.bEnviando) return;
@@ -2989,6 +3161,9 @@ class Component extends DCLogic {
 
     /* `salidaId` sólo existe cuando el viaje vino del ERP. Con el catálogo de
        respaldo no hay dónde registrar la reserva: queda el flujo de siempre. */
+    /* Tarjeta elegida y encendida en el ERP: se cobra la seña por Bancard en vez
+       de mandar la reserva por WhatsApp. Necesita el viaje del ERP. */
+    const conTarjeta = !!(d.salidaId && this.state.tarjeta && d.payIdx === 0);
     if (d.salidaId) {
       this.setState({ bEnviando: true, bError: null, bCodigo: null });
       erpPost("/api/web/reserva", {
@@ -3002,8 +3177,16 @@ class Component extends DCLogic {
         comentario: [t.fRole + ": " + d.role, t.fShirt + ": " + d.size, t.fPay + ": " + d.pay].join(" · "),
         participantes: [{ nombre: d.name, documento: d.doc, licencia: d.license }]
       })
-        .then((j) => this.setState({ bEnviando: false, bCodigo: j.codigo || null, bError: null }))
+        .then((j) => {
+          this.setState({ bEnviando: false, bCodigo: j.codigo || null, bReservaId: j.id || null, bError: null });
+          if (conTarjeta && j.id) this.abrirPago("reserva", j.id);
+        })
         .catch((e) => this.setState({ bEnviando: false, bError: e.message || t.erpError }));
+    }
+    if (conTarjeta) {
+      if (typeof window !== "undefined" && window.adrTrack) window.adrTrack("reserva", { viaje: d.trip, paquete: d.pkg, total: d.total });
+      this.setState({ bTouched: true });
+      return;
     }
 
     const texto = [
@@ -3189,6 +3372,7 @@ class Component extends DCLogic {
     const t = COPY[this.lang];
 
     const nombre = this.state.cNombre.trim();
+    const conTarjeta = this.state.tarjeta && nombre.length >= 3;
     if (nombre.length >= 3 && !this.state.cEnviando) {
       this.setState({ cEnviando: true, cError: null, cCodigo: null });
       erpPost("/api/web/pedido", {
@@ -3198,9 +3382,13 @@ class Component extends DCLogic {
         moneda: importe.moneda,
         items: lineas.map((l) => ({ sku: l.sku, cantidad: l.qty, talle: l.talle || null }))
       })
-        .then((j) => this.setState({ cEnviando: false, cCodigo: j.numero != null ? String(j.numero) : "", cError: null }))
+        .then((j) => {
+          this.setState({ cEnviando: false, cCodigo: j.numero != null ? String(j.numero) : "", cPedidoId: j.id || null, cError: null });
+          if (conTarjeta && j.id) this.abrirPago("pedido", j.id);
+        })
         .catch((e) => this.setState({ cEnviando: false, cError: e.message || t.erpError }));
     }
+    if (conTarjeta) return;
 
     const texto = [t.waPedido, ""]
       .concat(lineas.map((l) => "· " + l.name + " · " + l.line + " ×" + l.qty + " — " + l.subtotal))
@@ -3249,6 +3437,37 @@ class Component extends DCLogic {
     else if (s === 3) list = list.slice().reverse();
     else list = list.slice().sort((a, b) => a.rank - b.rank);
     return list;
+  }
+
+  vistaPago(t) {
+    const pg = this.state.pago;
+    const fase = pg ? pg.fase : null;
+    const est = pg && pg.estado;
+    const filas = !pg || fase !== "resultado" || !pg.numero ? [] : [
+      { k: t.pagoFecha, v: pg.fecha ? new Date(pg.fecha).toLocaleString(this.lang === "en" ? "en-GB" : this.lang === "pt" ? "pt-BR" : "es-PY") : "" },
+      { k: t.pagoNumero, v: pg.numero },
+      { k: t.pagoImporte, v: formatoGs(pg.montoGs) },
+      { k: t.pagoRespuesta, v: pg.respuesta || "—" }
+    ].filter((f) => f.v);
+    return {
+      pagoAbierto: !!pg,
+      pagoTitulo: !pg ? "" : fase === "resultado"
+        ? (est === "aprobado" ? t.pagoAprobado : est === "rechazado" || est === "error" ? t.pagoRechazado
+          : est === "consultando" ? t.pagoEsperando : t.pagoPendiente)
+        : (pg.tipo === "pedido" ? t.pagoTituloPedido : t.pagoTituloReserva),
+      pagoNota: !pg ? "" : fase === "abriendo" ? t.pagoAbriendo
+        : fase === "form" ? t.pagoCobro.replace("{x}", formatoGs(pg.montoGs))
+        : fase === "error" ? pg.error
+        : est === "aprobado" ? t.pagoAprobadoNota
+        : est === "rechazado" || est === "error" ? t.pagoRechazadoNota
+        : est === "consultando" ? "" : t.pagoPendienteNota,
+      pagoForm: fase === "form" || fase === "abriendo",
+      pagoAltura: fase === "form" ? "auto" : "0px",
+      pagoFilas: filas,
+      pagoReintentable: fase === "error" && !!pg.id,
+      pagoReintentar: () => this.abrirPago(pg.tipo, pg.id),
+      cerrarPago: () => this.cerrarPago()
+    };
   }
 
   renderVals() {
@@ -3631,7 +3850,7 @@ class Component extends DCLogic {
         email: this.state.bEmail.trim(), telefono: this.state.bPhone.trim(),
         ruc: this.state.bRuc.trim(), razon: this.state.bRazon.trim(),
         role: t.roles[this.state.bRole], size: this.state.size,
-        pay: p(MEDIOS_PAGO[this.state.pay].label),
+        pay: p(MEDIOS_PAGO[this.state.pay].label), payIdx: this.state.pay,
         moneda: monedaSel,
         total: enMoneda(bTotal, monedaSel), balance: enMoneda(bBalance, monedaSel),
         equivalente: monedaSel === MONEDA_BASE ? null
@@ -3652,7 +3871,11 @@ class Component extends DCLogic {
       cCodigo: this.state.cCodigo,
       cCodigoNota: this.state.cCodigo ? t.erpPedido.replace("{x}", this.state.cCodigo) : "",
       cError: this.state.cError,
-      checkoutLabel: this.state.cEnviando ? t.erpEnviando : t.checkout,
+      checkoutLabel: this.state.cEnviando ? t.erpEnviando
+        : (this.state.tarjeta && this.state.cNombre.trim().length >= 3 ? t.cartPagar : t.checkout),
+
+      // Pago con tarjeta (modal)
+      ...this.vistaPago(t),
 
       shirtSizes, payments,
 
